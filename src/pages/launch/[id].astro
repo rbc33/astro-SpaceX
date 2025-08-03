@@ -1,0 +1,36 @@
+---
+import type { GetStaticPaths } from 'astro'
+import { getLaunchBy, getLatestsLaunches } from '../../services/spacex'
+import { type APISpaceXResponse } from '../../types/api'
+import '../../styles/global.css'
+
+import { type Doc } from '../../types/api'
+import Layout from '../../layouts/Layout.astro'
+
+export const getStaticPaths = (async () => {
+	const launches = await getLatestsLaunches()
+
+	return launches.map((launch) => ({
+		params: { id: launch.id },
+	}))
+}) satisfies GetStaticPaths
+
+const { id } = Astro.params
+const launch = await getLaunchBy({ id })
+---
+
+<Layout title={`Lanzamiento ${id}`}>
+	<article class="flex gap-y-4 flex-col">
+		<img
+			class="w-52 h-auto"
+			src={launch?.links.patch.small}
+			alt={launch?.name}
+		/>
+		<h2 class="text-4xl text-white font-bold">
+			Launch #{launch?.flight_number}
+		</h2>
+		<p class="text-lg">
+			{launch?.details}
+		</p>
+	</article>
+</Layout>
