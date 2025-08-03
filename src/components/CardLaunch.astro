@@ -18,7 +18,12 @@ const { id, img, success, flightNumber, details } = Astro.props
     flex-col"
 >
 	<picture class="flex justify-center p-4">
-		<img class="mb-5 rounded-lg" src={img} alt={`Patch for launch ${id}`} />
+		<img
+			transition:name={id}
+			class="mb-5 rounded-lg"
+			src={img}
+			alt={`Patch for launch ${id}`}
+		/>
 	</picture>
 
 	<header class="p-4 flex-grow">

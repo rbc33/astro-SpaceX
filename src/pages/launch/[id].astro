@@ -22,6 +22,7 @@ const launch = await getLaunchBy({ id })
 <Layout title={`Lanzamiento ${id}`}>
 	<article class="flex gap-y-4 flex-col">
 		<img
+			transition:name={launch?.id}
 			class="w-52 h-auto"
 			src={launch?.links.patch.small}
 			alt={launch?.name}
