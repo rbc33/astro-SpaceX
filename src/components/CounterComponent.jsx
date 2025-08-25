@@ -14,7 +14,11 @@ export default function Counter() {
 			</button>
 			<button
 				class="border rounded-xl px-3 py-1 text-xl ml-1"
-				onClick={() => setCounter(counter - 1)}
+				onClick={() => {
+					if (counter > 0) {
+						setCounter(counter - 1)
+					}
+				}}
 			>
 				-
 			</button>
